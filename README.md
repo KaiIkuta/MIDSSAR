@@ -161,10 +161,6 @@ python -m pytest tests                       # fast unit tests
 MZR_SLOW_TESTS=1 python -m pytest tests      # + end-to-end run of all C programs on synthetic data (~0.5 GB)
 ```
 
-## Analysis procedure (Japanese): 
-
-[https://www.kusastro.kyoto-u.ac.jp/~iwamuro/MIDSSAR/index.html](https://www.kusastro.kyoto-u.ac.jp/~iwamuro/MIDSSAR/index.html)
-
 ## Paper
 
 [Iwamuro et al. 2026, PASJ, psag158](https://doi.org/10.1093/pasj/psag158)
