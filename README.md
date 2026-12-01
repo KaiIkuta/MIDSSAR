@@ -2,9 +2,7 @@
 Reduction module for MIDSSAR on the Seimei telescope:
 [https://www.kusastro.kyoto-u.ac.jp/~iwamuro/CaHa/index.html](https://www.kusastro.kyoto-u.ac.jp/~iwamuro/CaHa/index.html)
 
-The module runs the reduction procedure of
-[Iwamuro's MIDSSAR page](https://www.kusastro.kyoto-u.ac.jp/~iwamuro/MIDSSAR/index.html)
-(Bias → high-frequency Flat → Sky → Anchor → targets) automatically, using the original
+The module runs the reduction procedure (Bias → high-frequency Flat → Sky → Anchor → targets) automatically, using the original
 C programs in `src/mzr/code`.
 
 ## Requirements
