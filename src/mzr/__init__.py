@@ -1,36 +1,30 @@
-import os
-import subprocess
+"""mzr -- reduction pipeline for MIDSSAR (MId Dispersion Spectrograph for Stellar Activity Research).
 
-TARGET_DIR = 'src/mzr/code' 
+Quick start::
 
-COMPILE_COMMANDS = [
-    ["gcc", "ave.c", "-o", "ave", "-lm", "-lcfitsio", "-Wall"],
-    ["gcc", "mkflat.c", "-o", "mkflat", "-lm", "-lcfitsio", "-Wall"],
-    ["gcc", "mzwarp.c", "-o", "mzwarp", "-lm", "-lcfitsio", "-Wall"],
-    ["gcc", "sigclip.c", "-o", "sigclip", "-lm", "-lcfitsio", "-Wall"],
-    ["gcc", "reduc.c", "-o", "reduc", "-lm", "-lcfitsio", "-Wall"],
-    ["gcc", "double.c", "-o", "double", "-lm", "-lcfitsio", "-Wall"],
-    ["gcc", "merge.c", "-o", "merge", "-lm", "-Wall"]
+    import mzr
+    red = mzr.mzr_reduction("20260921", base_dir="/content/drive/MyDrive/MIDSSAR")
+    red.target()     # objects observed (from mzrc.log / mzrh.log)
+    red.plan()       # which frames will be used (nothing is executed)
+    red.run_all()    # bias -> flat -> sky -> anchor -> targets
+
+The C programs of the procedure (https://www.kusastro.kyoto-u.ac.jp/~iwamuro/MIDSSAR/)
+live in ``mzr/code`` and are compiled on first use (``mzr.build()`` to force).
+Reduced skyflat products for nights without SKYFLAT frames are taken from ``mzr/skyflat``.
+Importing the package has no side effects.
+"""
+from ._version import __version__
+from ._build import (CODE_DIR, BuildError, Runtime, bin_dir, build, check_aux_files,
+                     download_aux_files, ensure_binaries, print_environment)
+from .obslog import SET_SIZE, ObsLog, LogEntry, complete_sets, read_obslog, target_prefix
+from .core import mzr_core
+from .skylib import SKYFLAT_DIR, find_skyflat, list_skyflats, save_skyflat
+from .reduction import StepError, mzr_reduction
+
+__all__ = [
+    "__version__", "CODE_DIR", "SKYFLAT_DIR", "BuildError", "StepError", "Runtime",
+    "bin_dir", "build", "ensure_binaries", "check_aux_files", "download_aux_files",
+    "print_environment", "ObsLog", "LogEntry", "read_obslog", "complete_sets", "SET_SIZE",
+    "mzr_core", "mzr_reduction",
+    "find_skyflat", "list_skyflats", "save_skyflat", "target_prefix",
 ]
-
-
-def _compile_c_codes():
-    if not os.path.exists(TARGET_DIR):
-        print(f"Analysis codes are not found: {TARGET_DIR}")
-        return
-
-    print(f"Compiling codes in [{TARGET_DIR}]")
-
-    for cmd in COMPILE_COMMANDS:
-        try:
-            subprocess.run(cmd, cwd=TARGET_DIR, check=True)
-            print(f"Compilation Success: {' '.join(cmd)}")
-        except subprocess.CalledProcessError as e:
-            print(f"Error: Compilation failed ({' '.join(cmd)})\nDetails: {e}")
-            raise e
-        except FileNotFoundError as e:
-            print("Error: 'gcc' command not found. Please check your PATH.")
-            raise e
-
-# Executed once when the module is imported
-_compile_c_codes()
